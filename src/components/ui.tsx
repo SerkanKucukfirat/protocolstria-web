@@ -1,6 +1,6 @@
 import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { productImg, type Product } from '../data'
+import { imgSet, productImg, type Product } from '../data'
 import { splitWords, capsBrand } from './motion'
 
 const BASE = import.meta.env.BASE_URL
@@ -11,7 +11,7 @@ export function Logo({ className = '' }: { className?: string }) {
 }
 
 export function RoundLogo({ className = '' }: { className?: string }) {
-  return <img className={`roundlogo ${className}`} src={`${BASE}img/logo-round.png`} alt="" width={48} height={48} />
+  return <img className={`roundlogo ${className}`} src={`${BASE}img/logo-round.webp`} alt="" width={48} height={48} />
 }
 
 export function Arrow() {
@@ -99,7 +99,7 @@ export function PageHero({ eyebrow, title, text, crumbs, image, children, keepCa
           <div className="phero-visual">
             <div className="phero-tree on-img" aria-hidden />
             <div className="phero-img intro-img">
-              <img src={image} alt="" />
+              <img {...imgSet(image, '(max-width: 760px) 90vw, 42vw')} alt="" fetchPriority="high" />
             </div>
           </div>
         )}
@@ -111,8 +111,8 @@ export function PageHero({ eyebrow, title, text, crumbs, image, children, keepCa
 export function Marquee({ items, style }: { items: string[]; style?: CSSProperties }) {
   const row = [...items, ...items, ...items, ...items]
   return (
-    <div className="marquee" style={style} aria-label={items.join(', ')}>
-      <div className="marquee-track" aria-hidden>
+    <div className="marquee" style={style} aria-hidden="true">
+      <div className="marquee-track">
         {row.map((t, i) => (
           <span key={i}>
             {t}

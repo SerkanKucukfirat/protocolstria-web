@@ -6,7 +6,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { CONTACT, lineProducts, lines } from '../data'
 import { reduced } from './motion'
 import { Arrow, Logo, RoundLogo } from './ui'
-import { Cursor, Grain, Preloader, useMagnetic } from './fx'
+import { Cursor, Grain, useMagnetic } from './fx'
 
 // Heocademy eğitim platformu (Slimwell sitesindeki ile aynı adres)
 const HEOCADEMY_URL = 'https://slimwell.heocademy.com'
@@ -29,7 +29,7 @@ function useSmoothScroll() {
   }, [])
 }
 
-// Her sayfa en üstten açılır; arada yeşil bir perde kalkar.
+// Her sayfa en üstten açılır; sayfa değişirken kısa bir perde kalkar (ilk açılışta yok).
 function usePageChange(curtain: RefObject<HTMLDivElement | null>) {
   const { pathname } = useLocation()
   const first = useRef(true)
@@ -39,7 +39,7 @@ function usePageChange(curtain: RefObject<HTMLDivElement | null>) {
     const id = window.setTimeout(() => ScrollTrigger.refresh(), 150)
     if (first.current) first.current = false
     else if (curtain.current && !reduced())
-      gsap.fromTo(curtain.current, { yPercent: 0 }, { yPercent: -100, duration: 1, ease: 'expo.inOut', delay: 0.05 })
+      gsap.fromTo(curtain.current, { yPercent: 0 }, { yPercent: -100, duration: 0.4, ease: 'power2.inOut' })
     return () => window.clearTimeout(id)
   }, [pathname, curtain])
 }
@@ -113,7 +113,7 @@ function Header({ onQuote }: { onQuote: () => void }) {
           <i />
         </button>
       </div>
-      <div className="mnav" aria-hidden={!open}>
+      <div className="mnav" inert={!open}>
         <div className="mnav-in">
           <p className="eyebrow">Ürünler</p>
           <Link to={`/${lines.kabin.slug}`}>Kabin Ürünleri</Link>
@@ -300,7 +300,6 @@ export default function Layout() {
       {quote !== null && <QuoteModal subject={quote} onClose={() => setQuote(null)} />}
       <Grain />
       <Cursor />
-      <Preloader />
     </QuoteCtx.Provider>
   )
 }

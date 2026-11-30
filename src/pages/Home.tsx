@@ -2,20 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link } from 'react-router-dom'
-import { CONTACT, appSteps, g5, img, lineProducts, lines, productImg, products, protocol, techCards } from '../data'
+import { CONTACT, appSteps, g5, img, imgSet, lineProducts, lines, productImg, products, protocol, techCards } from '../data'
 import { capsBrand, reduced, splitWords, useReveal } from '../components/motion'
 import { Arrow, CtaBand, Marquee, ProductCard, Tilt } from '../components/ui'
 import { useQuote } from '../components/Layout'
 import type { TreeHandle } from '../three/tree'
 
 const BASE = import.meta.env.BASE_URL
-const introSeen = () => {
-  try {
-    return !!sessionStorage.getItem('ps-intro')
-  } catch {
-    return true
-  }
-}
 
 // Açılış: logodaki ağaç binlerce parçacıktan oluşur (ayrı parça olarak yüklenir).
 // WebGL yoksa ya da tarayıcı bağlamı kapatırsa sabit ağaç görseli görünür.
@@ -70,24 +63,30 @@ function Hero() {
       // geçici hatada (bağlam kaybı, görsel yüklenemedi) 3D ağacı arka planda yeniden dene
       if (attempt < 6) retry = window.setTimeout(() => setAttempt(a => a + 1), 1500 + attempt * 2000)
     }
-    import('../three/tree')
-      .then(({ createTree }) => {
-        if (!alive || !canvas.current) return null
-        return createTree(canvas.current, { base: BASE, reduced: reduced(), mobile: window.innerWidth < 760 }, { onLost: fail })
-      })
-      .then(h => {
-        if (!h) return
-        if (!alive) return h.dispose()
-        h.setProgress(progress.current)
-        handle.current = h
-        wasReady.current = true
-        setState('ready')
-        flat.current?.dispose()
-        flat.current = null
-      })
-      .catch(fail)
+    // 3D ağacın kodu (three.js, ~120 KB) ilk boyamadan sonra, tarayıcı boşalınca yüklenir: yazılar onu beklemez.
+    const start = () =>
+      import('../three/tree')
+        .then(({ createTree }) => {
+          if (!alive || !canvas.current) return null
+          return createTree(canvas.current, { base: BASE, reduced: reduced(), mobile: window.innerWidth < 760 }, { onLost: fail })
+        })
+        .then(h => {
+          if (!h) return
+          if (!alive) return h.dispose()
+          h.setProgress(progress.current)
+          handle.current = h
+          wasReady.current = true
+          setState('ready')
+          flat.current?.dispose()
+          flat.current = null
+        })
+        .catch(fail)
+    const ric = typeof window.requestIdleCallback === 'function'
+    const idle = ric ? window.requestIdleCallback(start, { timeout: 1500 }) : window.setTimeout(start, 400)
     return () => {
       alive = false
+      if (ric) window.cancelIdleCallback(idle)
+      else clearTimeout(idle)
       clearTimeout(retry)
       handle.current?.dispose()
       handle.current = null
@@ -97,11 +96,12 @@ function Hero() {
     const el = section.current
     if (!el) return
     const ctx = gsap.context(() => {
+      // Yazılar ilk karede görünür (Google gizli yazıyı boş sayfa sayar); sadece hafifçe yerine kayar.
       if (!reduced())
         gsap
-          .timeline({ delay: introSeen() ? 0.2 : 2.9 })
-          .from('.hero-copy .w > span', { yPercent: 145, duration: 1.4, ease: 'expo.out', stagger: 0.07 })
-          .from('.hero-copy .intro-up', { y: 26, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.1 }, 0.35)
+          .timeline()
+          .from('.hero-copy h1', { y: 18, duration: 1.1, ease: 'power3.out' })
+          .from('.hero-copy .intro-up', { y: 14, duration: 1, ease: 'power3.out', stagger: 0.08 }, 0.1)
       gsap.to('.hero-copy', {
         yPercent: -25,
         opacity: 0,
@@ -222,7 +222,7 @@ function Technology() {
       <div className="wrap tech-grid">
         <div className="tech-visual" data-active={active}>
           <div className="cell">
-            <img src={img('exosome')} alt="" loading="lazy" />
+            <img {...imgSet(img('exosome'), '(max-width: 760px) 90vw, 45vw')} alt="" loading="lazy" />
             <span className="ring r1" />
             <span className="ring r2" />
             <span className="ring r3" />
@@ -390,8 +390,8 @@ function G5() {
     <section className="g5 section">
       <div className="g5-bg">
         <picture>
-          <source media="(max-width: 600px)" srcSet={img('g5-tall')} />
-          <img src={img('g5')} alt="" loading="lazy" />
+          <source media="(max-width: 600px)" srcSet={img('g5-tall')} width={1200} height={1800} />
+          <img src={img('g5')} alt="" loading="lazy" width={1920} height={700} />
         </picture>
       </div>
       <div className="wrap g5-in">

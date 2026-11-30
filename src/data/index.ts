@@ -29,6 +29,18 @@ export const policies = policiesJson as { title: string; blocks: { h?: string; p
 
 const BASE = import.meta.env.BASE_URL
 export const img = (name: string) => `${BASE}img/${name}.webp`
+// Large photos that also have an 800 px copy: phones and normal screens take the small one (srcset).
+const SIZES: Record<string, [number, number]> = {
+  'kabin-tall-v2': [1400, 1575],
+  'ev-tall': [1400, 1575],
+  'kabin-tall2': [1200, 1800],
+  exosome: [1200, 1114],
+}
+export const imgSet = (src: string, sizes: string) => {
+  const name = src.match(/img\/([\w-]+)\.webp$/)?.[1]
+  const dims = name ? SIZES[name] : undefined
+  return dims ? { src, srcSet: `${img(name + '-800')} 800w, ${src} ${dims[0]}w`, sizes, width: dims[0], height: dims[1] } : { src }
+}
 // bump when product photos are replaced, so browsers drop their cached copies
 const PRODUCT_IMG_VERSION = '3'
 export const productImg = (slug: string) => `${img(`p-${slug}`)}?v=${PRODUCT_IMG_VERSION}`

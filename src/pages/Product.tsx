@@ -24,17 +24,17 @@ export default function ProductPage() {
   const quote = useQuote()
   useReveal(page, [slug])
   useEffect(() => {
-    if (p) document.title = `${p.name} ${p.sub} — Protocol Stria`
+    if (p) document.title = `${p.name} ${p.sub}${p.line === 'kabin' && p.slug.endsWith('-kabin') ? ' (Kabin)' : ''} — Protocol Stria`
   }, [p])
   useEffect(() => {
     const el = page.current
     if (!el || reduced()) return
     const ctx = gsap.context(() => {
       gsap
-        .timeline({ delay: 0.15 })
-        .from('.prod-hero .w > span', { yPercent: 145, duration: 1.3, ease: 'expo.out', stagger: 0.06 })
-        .from('.prod-hero .intro-up', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08 }, 0.2)
-        .from('.prod-shot img', { y: 120, rotate: -6, opacity: 0, duration: 1.8, ease: 'expo.out' }, 0)
+        .timeline()
+        .from('.prod-hero h1', { y: 18, duration: 1.1, ease: 'power3.out' })
+        .from('.prod-hero .intro-up', { y: 14, duration: 1, ease: 'power3.out', stagger: 0.08 }, 0.1)
+        .from('.prod-shot img', { y: 40, rotate: -3, duration: 1.4, ease: 'expo.out' }, 0)
       gsap.to('.prod-shot img', { y: -18, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 1.8 })
     }, el)
     return () => ctx.revert()

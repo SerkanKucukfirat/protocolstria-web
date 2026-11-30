@@ -110,17 +110,17 @@ export function splitWords(text: string) {
   ])
 }
 
-// First-screen choreography for page heroes: words rise, copy fades up, picture unveils.
+// First-screen choreography for page heroes. Everything is visible from the first frame (Google counts
+// hidden text as an empty page): the title and copy only slide a little, the picture settles from a slight zoom.
 export function useIntro(scope: RefObject<HTMLElement | null>, deps: DependencyList = []) {
   useEffect(() => {
     const root = scope.current
     if (!root || reduced()) return
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.25 })
-      tl.from('.intro-words .w > span', { yPercent: 145, duration: 1.3, ease: 'expo.out', stagger: 0.06 })
-        .from('.intro-up', { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08 }, 0.15)
-        .fromTo('.intro-img', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' }, 0)
-        .from('.intro-img img', { scale: 1.25, duration: 2.4, ease: 'expo.out' }, 0.2)
+      const tl = gsap.timeline()
+      tl.from('.intro-words', { y: 18, duration: 1.1, ease: 'power3.out' })
+        .from('.intro-up', { y: 14, duration: 1, ease: 'power3.out', stagger: 0.08 }, 0.1)
+        .from('.intro-img img', { scale: 1.12, duration: 1.8, ease: 'expo.out' }, 0)
     }, root)
     return () => ctx.revert()
     // eslint-disable-next-line react-hooks/exhaustive-deps
