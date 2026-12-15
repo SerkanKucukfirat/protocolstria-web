@@ -162,8 +162,8 @@ function Statement() {
               <span>profesyonel formül</span>
             </li>
             <li>
-              <strong>4</strong>
-              <span>aşamalı kabin uygulaması</span>
+              <strong>{protocol.cabin.steps.length}</strong>
+              <span>adımlı kabin uygulaması</span>
             </li>
             <li>
               <strong>2×3</strong>
