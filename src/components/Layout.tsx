@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { CONTACT, lineProducts, lines } from '../data'
 import { reduced } from './motion'
+import { LogoNewYear, Snowfall } from './NewYear'
 import { Arrow, Logo, RoundLogo } from './ui'
 import { Cursor, Grain, useMagnetic } from './fx'
 
@@ -74,6 +75,7 @@ function Header({ onQuote }: { onQuote: () => void }) {
         <Link to="/" className="hdr-logo" aria-label="Protocol Stria ana sayfa">
           <RoundLogo />
           <Logo />
+          <LogoNewYear />
         </Link>
         <nav className="hdr-nav" aria-label="Ana menü">
           <div className={`hdr-drop ${drop ? 'show' : ''}`} onMouseEnter={() => setDrop(true)} onMouseLeave={() => setDrop(false)}>
@@ -306,6 +308,7 @@ export default function Layout() {
       <a href="#main" className="skip">
         Ana içeriğe atla
       </a>
+      <Snowfall />
       <Header onQuote={() => openQuote()} />
       <main id="main">
         <Outlet />
