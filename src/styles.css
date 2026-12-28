@@ -2823,6 +2823,94 @@ h1.display.keep-case {
 @media (max-width: 1439px) {
   /* son satırın altında yer: düğme yazının üstüne binmesin */
   .ftr-bottom {
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    padding-bottom: calc(150px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ---------- career button, above the WhatsApp one ---------- */
+.career-float {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  /* clear of the hopping WhatsApp button */
+  bottom: calc(110px + env(safe-area-inset-bottom));
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 11px 0 20px;
+  border-radius: 24px;
+  border: 1px solid var(--mint);
+  background: #0a2619;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  transition:
+    padding 0.5s var(--ease),
+    background 0.3s,
+    color 0.3s;
+}
+.career-float svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+.career-label {
+  max-width: 90px;
+  margin-right: 10px;
+  overflow: hidden;
+  white-space: nowrap;
+  transition:
+    max-width 0.5s var(--ease),
+    margin 0.5s var(--ease),
+    opacity 0.3s;
+}
+.career-float.is-small:not(:hover, :focus-visible) {
+  padding-left: 11px;
+}
+.career-float.is-small:not(:hover, :focus-visible) .career-label {
+  max-width: 0;
+  margin-right: 0;
+  opacity: 0;
+}
+.career-float:hover,
+.career-float:focus-visible {
+  background: var(--mint);
+  color: #05100c;
+}
+.career-float:hover svg,
+.career-float:focus-visible svg {
+  stroke: #05100c;
+}
+.career-float:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .career-float {
+    right: 16px;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    height: 44px;
+    padding: 0 10px 0 16px;
+    font-size: 14px;
+  }
+  .career-float svg {
+    width: 22px;
+    height: 22px;
+  }
+  .career-float.is-small:not(:hover, :focus-visible) {
+    padding-left: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-float,
+  .career-float * {
+    transition: none;
   }
 }

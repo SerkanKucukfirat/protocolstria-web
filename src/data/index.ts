@@ -101,6 +101,9 @@ export const about = [
   'Ventura Şirketi bünyesinde yer alan Protocol Stria, Kore’nin ileri kozmetik teknolojisini; biyoteknolojik aktifler, gelişmiş taşıyıcı sistemler ve profesyonel uygulama teknolojileriyle bir araya getirerek çatlak bakımına bütüncül ve teknoloji odaklı bir yaklaşım sunar.',
 ]
 
+// Şirketin Kariyer.net sayfası (açık pozisyonlar)
+export const CAREER_URL = 'https://www.kariyer.net/firma-profil/slimwell-group-a-s-171009-182553'
+
 export const CONTACT = {
   email: 'info@slimwell.com.tr',
   phone: '+90 (216) 369 1 369',
