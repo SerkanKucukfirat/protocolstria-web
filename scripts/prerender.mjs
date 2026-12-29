@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 
 const products = JSON.parse(readFileSync('src/data/products.json', 'utf8'))
-const routes = ['kabin-urunleri', 'ev-devam-urunleri', 'teknoloji', 'uygulama', 'hakkimizda', 'iletisim', 'politikalar', 'politikalarimiz', ...products.map(p => `urunler/${p.slug}`)]
+const routes = ['kabin-urunleri', 'ev-devam-urunleri', 'teknoloji', 'uygulama', 'hakkimizda', 'iletisim', 'cerez-aydinlatma-metni', 'politikalar', 'politikalarimiz', ...products.map(p => `urunler/${p.slug}`)]
 // Her sayfanın içeriği HTML'e önceden yazılır (dist-ssr/entry-server.js): Google ve ziyaretçi yazıyı
 // JavaScript'i beklemeden görür, React tarayıcıda aynı ağacı devralır.
 const { render } = await import(new URL('../dist-ssr/entry-server.js', import.meta.url).href)

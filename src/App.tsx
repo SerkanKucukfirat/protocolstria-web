@@ -3,7 +3,7 @@ import Layout from './components/Layout'
 import Home from './pages/Home'
 import LinePage from './pages/Line'
 import ProductPage from './pages/Product'
-import { About, Application, Contact, Policies, Technology } from './pages/Pages'
+import { About, Application, Contact, Cookies, Policies, Technology } from './pages/Pages'
 import NotFound from './pages/NotFound'
 
 export const BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '')
@@ -21,6 +21,7 @@ export function AppRoutes() {
         <Route path="uygulama" element={<Application />} />
         <Route path="hakkimizda" element={<About />} />
         <Route path="iletisim" element={<Contact />} />
+        <Route path="cerez-aydinlatma-metni" element={<Cookies />} />
         <Route path="politikalar" element={<Policies />} />
         <Route path="politikalarimiz" element={<Policies />} />
         <Route path="*" element={<NotFound />} />

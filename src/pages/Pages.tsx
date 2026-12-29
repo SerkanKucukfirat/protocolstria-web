@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { CONTACT, about, g5, img, policies, productImg, protocol, tech } from '../data'
 import { capsBrand, useIntro, useReveal } from '../components/motion'
 import { Arrow, CtaBand, PageHero } from '../components/ui'
+import { openCookieSettings } from '../consent'
+import { cookieGroups } from '../data/cookies'
 import { useQuote } from '../components/Layout'
 
 function usePage(title: string) {
@@ -295,6 +297,81 @@ export function Contact() {
   )
 }
 
+export function Cookies() {
+  const page = usePage('Çerez Aydınlatma Metni')
+  return (
+    <div ref={page}>
+      <PageHero eyebrow="Politikalarımız" title="Çerez Aydınlatma Metni" crumbs={[{ label: 'Çerez Aydınlatma Metni' }]} />
+      <section className="section">
+        <div className="wrap prose">
+          <h2>Veri sorumlusu</h2>
+          <p>
+            Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) m. 10 uyarınca veri sorumlusu sıfatıyla Ventura Medikal Kozmetik A.Ş. tarafından hazırlanmıştır. Bu sitede hangi çerezlerin, hangi amaçla ve ne kadar süreyle kullanıldığını anlatır.
+          </p>
+          <h2>Çerez nedir?</h2>
+          <p>
+            Çerez, sitenin tarayıcınıza kaydettiği küçük bir bilgi dosyasıdır. Birinci taraf çerezleri bu sitenin adresi, üçüncü taraf çerezleri başka bir adres yerleştirir. Tarayıcınızın yerel depolama alanında tutulan benzer kayıtlar da bu metnin kapsamındadır.
+          </p>
+          <h2>Tercihiniz nasıl çalışır?</h2>
+          <p>
+            Zorunlu olan dışındaki çerezler siz izin verene kadar çalışmaz. Analiz ve reklam için ayrı ayrı izin verebilirsiniz. İzin vermemeniz siteyi kullanmanızı etkilemez.
+          </p>
+          <p>
+            Tercihinizi istediğiniz an değiştirebilir veya izninizi geri alabilirsiniz:{' '}
+            <button type="button" className="ck-foot ck-inline" onClick={openCookieSettings}>
+              Çerez ayarlarını aç
+            </button>
+            . İzni geri aldığınızda bu sitenin yerleştirdiği analiz ve reklam çerezleri silinir. Üçüncü taraf çerezlerini tarayıcınızın ayarlarından silebilirsiniz. Tercihiniz 180 gün sonra yeniden sorulur.
+          </p>
+          <h2>Kullandığımız çerezler</h2>
+          {cookieGroups.map(g => (
+            <div key={g.title}>
+              <h3>{g.title}</h3>
+              <p>{g.basis}</p>
+              <div className="ck-table" tabIndex={0} role="region" aria-label={`${g.title} çerezleri`} data-lenis-prevent-horizontal>
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Çerez</th>
+                      <th scope="col">Amacı</th>
+                      <th scope="col">Taraf</th>
+                      <th scope="col">Süresi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {g.rows.map(r => (
+                      <tr key={r.name}>
+                        <th scope="row">{r.name}</th>
+                        <td>{r.purpose}</td>
+                        <td>{r.party}</td>
+                        <td>{r.time}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))}
+          <p>
+            Ahrefs Web Analytics çerez yerleştirmez; analiz izni verirseniz sayfa ziyaretlerini sayar.
+          </p>
+          <p>
+            Sitedeki uygulama videolarını (Google Drive) siz açarsanız Google kendi çerezlerini kullanabilir. Açmadığınız sürece yüklenmez.
+          </p>
+          <h2>İşlenen veriler ve aktarım</h2>
+          <p>
+            Bu çerezlerle IP adresiniz, cihaz ve tarayıcı bilginiz, çerez kimliğiniz ve sitedeki hareketleriniz otomatik yolla işlenir. İzin verdiğiniz amaçla sınırlı olarak Google, Meta, Microsoft ve Ahrefs’e aktarılır. Bu şirketlerin sunucuları yurt dışında bulunabilir.
+          </p>
+          <h2>Haklarınız</h2>
+          <p>
+            KVKK m. 11 kapsamındaki taleplerinizi {CONTACT.address} adresine yazılı olarak veya <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> adresine e-postayla iletebilirsiniz.
+          </p>
+        </div>
+      </section>
+    </div>
+  )
+}
+
 export function Policies() {
   const page = usePage('Politikalarımız')
   return (
@@ -315,6 +392,12 @@ export function Policies() {
                 return
               }
               flush(k)
+              if (b.h === 'Gizlilik Politikası')
+                out.push(
+                  <p key="cerez">
+                    <Link to="/cerez-aydinlatma-metni">Çerez Aydınlatma Metni</Link>
+                  </p>,
+                )
               if (b.h) out.push(b.h === b.h.toUpperCase() || /Politikası$/.test(b.h) ? <h2 key={k}>{b.h}</h2> : <h3 key={k}>{b.h}</h3>)
               else if (b.p) out.push(<p key={k}>{b.p}</p>)
             })

@@ -5,6 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { CAREER_URL, CONTACT, lineProducts, lines } from '../data'
 import { reduced } from './motion'
+import CookieConsent from './CookieConsent'
+import { openCookieSettings } from '../consent'
 import { LogoNewYear, Snowfall } from './NewYear'
 import { Arrow, Logo, RoundLogo } from './ui'
 import { Cursor, Grain, useMagnetic } from './fx'
@@ -171,6 +173,10 @@ function Footer({ onQuote }: { onQuote: () => void }) {
             Kariyer
           </a>
           <Link to="/politikalar">Politikalarımız</Link>
+          <Link to="/cerez-aydinlatma-metni">Çerez Aydınlatma Metni</Link>
+          <button type="button" className="ck-foot" onClick={openCookieSettings}>
+            Çerez ayarları
+          </button>
         </div>
         <div>
           <p className="eyebrow">İletişim</p>
@@ -342,6 +348,7 @@ export default function Layout() {
       <Footer onQuote={() => openQuote()} />
       <CareerButton />
       <WhatsAppButton />
+      <CookieConsent />
       <div ref={curtain} className="curtain" aria-hidden>
         <RoundLogo />
       </div>

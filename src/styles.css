@@ -2914,3 +2914,284 @@ h1.display.keep-case {
     transition: none;
   }
 }
+
+/* ---------- cookie window (KVKK) ---------- */
+.ck {
+  position: fixed;
+  left: max(24px, env(safe-area-inset-left));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 60;
+  width: 440px;
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0b0d0c;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.6;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  outline: none;
+  animation: ck-in 0.6s var(--ease) both;
+}
+@keyframes ck-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.ck p {
+  margin: 0;
+}
+.ck .ck-title {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+}
+.ck-text,
+.ck-row p {
+  color: #bdbdbd;
+}
+.ck-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ck-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 14px;
+  line-height: 1.5;
+}
+label.ck-row {
+  cursor: pointer;
+}
+.ck-row b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ck-row p span {
+  display: block;
+  opacity: 0.8;
+  font-size: 13px;
+}
+.ck-always {
+  flex: none;
+  font-size: 13px;
+  color: var(--mint);
+}
+.ck-row input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 48px;
+  height: 28px;
+  margin: 0;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.ck-row input::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.25s var(--ease);
+}
+.ck-row input:checked {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+.ck-row input:checked::before {
+  transform: translateX(20px);
+  background: #05100c;
+}
+.ck-link {
+  display: inline-block;
+  margin: 10px 0 16px;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* the three answers look exactly alike on purpose: none may be pushed on the visitor */
+.ck-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+/* on a short screen the list scrolls and the answers stay in sight */
+.ck:not(.ck-bar) .ck-actions {
+  position: sticky;
+  bottom: -24px;
+  margin: 0 -24px -24px;
+  padding: 10px 24px 24px;
+  background: #0b0d0c;
+}
+.ck-actions button {
+  min-height: 46px;
+  padding: 8px 4px;
+  border: 0;
+  border-radius: 23px;
+  background: #fff;
+  color: #05100c;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.ck-actions button:hover {
+  background: var(--mint);
+}
+.ck :is(a, button, input):focus-visible {
+  outline: 3px solid var(--mint);
+  outline-offset: 2px;
+}
+/* an open menu or form comes first */
+html:is(.menu-open, .locked) .ck {
+  visibility: hidden;
+}
+.ck-foot {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .ck {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: 480px;
+    margin-inline: auto;
+    padding: 20px;
+    font-size: 14px;
+  }
+  .ck:not(.ck-bar) .ck-actions {
+    bottom: -20px;
+    margin: 0 -20px -20px;
+    padding: 10px 20px 20px;
+  }
+  /* the window covers this corner; the buttons come back once a choice is made */
+  .ck-open :is(.wa-float, .career-float) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck {
+    animation: none;
+  }
+}
+
+/* wide screens: the first question is a low bar, so the page's headline stays in view */
+@media (min-width: 1100px) {
+  .ck-bar {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    column-gap: 40px;
+    align-items: center;
+    width: min(1040px, calc(100vw - 230px));
+    padding: 20px 28px;
+    font-size: 14px;
+  }
+  .ck-bar > * {
+    grid-column: 1;
+  }
+  .ck-bar .ck-title {
+    margin-bottom: 4px;
+    font-size: 16px;
+  }
+  .ck-bar .ck-link {
+    margin: 6px 0 0;
+    justify-self: start;
+  }
+  .ck-bar .ck-actions {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+}
+
+/* cookie table on the information page */
+.ck-table {
+  overflow-x: auto;
+  margin: 18px 0;
+}
+.ck-table table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ck-table :is(th, td) {
+  padding: 12px 16px 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  text-align: left;
+  vertical-align: top;
+  color: #bdbdbd;
+  font-weight: 400;
+}
+.ck-table thead th {
+  color: #fff;
+  font-weight: 600;
+}
+.ck-table :is(thead, tbody) th:first-child {
+  min-width: 200px;
+}
+.ck-table tbody th {
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.ck-inline {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* phones: each cookie becomes a small block instead of a table that must be dragged sideways */
+@media (max-width: 760px) {
+  .ck-table :is(table, tbody, tr, th, td) {
+    display: block;
+    min-width: 0;
+  }
+  .ck-table thead {
+    display: none;
+  }
+  .ck-table tr {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .ck-table tbody :is(th, td) {
+    padding: 0;
+    border: 0;
+  }
+  .ck-table tbody th {
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+}
