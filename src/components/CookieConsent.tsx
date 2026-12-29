@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { applyChoice, onCookieSettings, readChoice, saveChoice, type Choice } from '../consent'
+import { applyChoice, onCookieSettings, pausePixel, readChoice, resumePixel, saveChoice, type Choice } from '../consent'
 
 const NONE: Choice = { analytics: false, ads: false }
 const ALL: Choice = { analytics: true, ads: true }
@@ -26,6 +26,7 @@ export default function CookieConsent() {
       setDraft(now ?? NONE)
       setReopened(now !== null)
       setView('settings')
+      pausePixel()
     })
   }, [])
 
@@ -35,6 +36,10 @@ export default function CookieConsent() {
   }, [view])
 
   if (!view) return null
+  const close = () => {
+    setView(null)
+    resumePixel()
+  }
   const choose = (c: Choice) => {
     setView(null)
     saveChoice(c)
@@ -48,13 +53,13 @@ export default function CookieConsent() {
       aria-labelledby="ck-title"
       tabIndex={-1}
       data-lenis-prevent
-      onKeyDown={e => e.key === 'Escape' && reopened && setView(null)}
+      onKeyDown={e => e.key === 'Escape' && reopened && close()}
     >
       <p className="ck-title" id="ck-title">
         {settings ? 'Çerez tercihleri' : 'Çerez kullanımı'}
       </p>
       {reopened && (
-        <button type="button" className="ck-x" onClick={() => setView(null)} aria-label="Değiştirmeden kapat">
+        <button type="button" className="ck-x" onClick={close} aria-label="Değiştirmeden kapat">
           ×
         </button>
       )}

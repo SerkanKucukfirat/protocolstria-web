@@ -50,6 +50,7 @@ export function saveChoice(c: Choice) {
     location.reload()
     return
   }
+  resumePixel()
   applyChoice(c)
 }
 
@@ -122,6 +123,14 @@ function loadPixel() {
   w.fbq('init', PIXEL)
   w.fbq('track', 'PageView')
 }
+
+// The Pixel reports every button click by itself. It rests while the settings window is open,
+// so that the click that takes the permission back is not sent.
+const pixelConsent = (state: 'revoke' | 'grant') => {
+  if (loaded) (window as Win).fbq?.('consent', state)
+}
+export const pausePixel = () => pixelConsent('revoke')
+export const resumePixel = () => pixelConsent('grant')
 
 const OPEN = 'cerez-ayarlari'
 export const openCookieSettings = () => window.dispatchEvent(new Event(OPEN))
